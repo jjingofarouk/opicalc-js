@@ -148,3 +148,7 @@ Calculator API responses include a source reference, limitations, and `clinical_
 ## License
 
 MIT — [OpiCalc](https://www.opicalc.com)
+
+## Laboratory and imaging examples
+
+Run the [synthetic laboratory and quantitative imaging requests](./examples/quantitative-workflows/README.md) with Node.js 18 or newer.

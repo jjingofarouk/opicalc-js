@@ -1,0 +1,60 @@
+{
+  "name": "OpiCalc - Laboratory method comparison",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b7acbd5d-7d13-4ac3-986c-c78fac500001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.opicalc.com/api/v1/lab/method-comparison-deming",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"reference_values\": \"1,2,3,4,5\",\n  \"test_values\": \"2,4,6,8,10\"\n}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "b7acbd5d-7d13-4ac3-986c-c78fac500002",
+      "name": "Laboratory method comparison",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Laboratory method comparison",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

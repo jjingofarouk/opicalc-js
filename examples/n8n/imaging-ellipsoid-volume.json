@@ -1,0 +1,60 @@
+{
+  "name": "OpiCalc - Imaging ellipsoid volume",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "b7acbd5d-7d13-4ac3-986c-c78fac500001",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://www.opicalc.com/api/v1/imaging/ellipsoid-volume",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendBody": true,
+        "contentType": "json",
+        "specifyBody": "json",
+        "jsonBody": "{\n  \"lengthMm\": 30,\n  \"widthMm\": 20,\n  \"depthMm\": 15\n}",
+        "options": {
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "b7acbd5d-7d13-4ac3-986c-c78fac500002",
+      "name": "Imaging ellipsoid volume",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        480,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Imaging ellipsoid volume",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false
+}

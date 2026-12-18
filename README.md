@@ -152,3 +152,7 @@ MIT — [OpiCalc](https://www.opicalc.com)
 ## Laboratory and imaging examples
 
 Run the [synthetic laboratory and quantitative imaging requests](./examples/quantitative-workflows/README.md) with Node.js 18 or newer.
+
+## n8n workflows
+
+Import the [laboratory and imaging workflows](./examples/n8n/README.md) using an OpiCalc API key stored in an n8n credential.

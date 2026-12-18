@@ -18,9 +18,9 @@ Official zero-dependency JavaScript/TypeScript SDK for the **OpiCalc Clinical & 
 - **National & society clinical guidelines** search
 - **Full TypeScript definitions**, ESM + CommonJS support, works in Node 18+, Deno, Bun, and Cloudflare Workers
 
-Get a free API key (1,000 requests/month) at [opicalc.com/developers](https://www.opicalc.com/developers?utm_source=npm&utm_medium=developer_referral&utm_campaign=api_sdk_release_2026q4&utm_content=javascript_readme).
+Get a free API key (1,000 requests/month) at [opicalc.com/developers](https://www.opicalc.com/developers/sandbox?utm_source=github&utm_medium=developer_referral&utm_campaign=api_sdk_release_2026q4&utm_content=javascript_readme#dashboard).
 
-For a runnable JavaScript quickstart and medication-list integration guide, see the [OpiCalc developer documentation](https://www.opicalc.com/developers/use-cases/medication-list-screening?utm_source=npm&utm_medium=developer_referral&utm_campaign=api_sdk_release_2026q4&utm_content=javascript_example).
+For a runnable JavaScript quickstart and medication-list integration guide, see the [OpiCalc developer documentation](https://www.opicalc.com/developers/use-cases/medication-list-screening?utm_source=github&utm_medium=developer_referral&utm_campaign=api_sdk_release_2026q4&utm_content=javascript_example).
 
 ---
 

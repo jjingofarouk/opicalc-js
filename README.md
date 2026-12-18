@@ -35,6 +35,10 @@ npm install @jjingofaroukk/opicalc
 
 ---
 
+## Runnable example
+
+Explore the [local interaction lookup application](examples/medication-screening/README.md). It keeps the API key on the server and includes offline tests.
+
 ## Quickstart
 
 ```js

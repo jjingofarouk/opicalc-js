@@ -37,6 +37,7 @@
     "node": ">=18.0.0"
   },
   "scripts": {
-    "test": "node --test test/sdk.test.mjs"
+    "test": "node --test test/sdk.test.mjs examples/medication-screening/server.test.mjs",
+    "example:medication": "node examples/medication-screening/server.mjs"
   }
 }

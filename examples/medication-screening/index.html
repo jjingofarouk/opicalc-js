@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpiCalc interaction API example</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/client.js"></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">OpiCalc API · Developer example</p>
+    <h1>Drug interaction lookup</h1>
+    <p>Try a pairwise lookup using synthetic examples. Results require independent clinical review.</p>
+    <form id="lookup">
+      <label>First drug <input name="first" value="warfarin" required maxlength="80"></label>
+      <label>Second drug <input name="second" value="aspirin" required maxlength="80"></label>
+      <button>Check interaction</button>
+    </form>
+    <h2>API response</h2>
+    <pre id="result" aria-live="polite">Run a lookup to view the response.</pre>
+    <p>Keep API keys on the server. A missing match does not establish safety.</p>
+    <a href="https://www.opicalc.com/developers/docs?utm_source=github&utm_medium=developer_referral&utm_campaign=medication_example">Read the API documentation</a>
+  </main>
+</body>
+</html>

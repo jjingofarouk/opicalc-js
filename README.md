@@ -1,5 +1,15 @@
 # `@jjingofaroukk/opicalc`
 
+## Install the 1.0.1 GitHub release
+
+The release includes an installable artifact and SHA-256 checksums. Registry releases are published separately.
+
+```bash
+npm install https://github.com/jjingofarouk/opicalc-js/releases/download/v1.0.1/jjingofaroukk-opicalc-1.0.1.tgz
+```
+
+[View release and checksums](https://github.com/jjingofarouk/opicalc-js/releases/tag/v1.0.1)
+
 Official zero-dependency JavaScript/TypeScript SDK for the **OpiCalc Clinical & Drug API**.
 
 - **7,953+ structured drug monographs** (dosing, contraindications, warnings, pharmacology)

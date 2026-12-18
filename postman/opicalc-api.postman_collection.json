@@ -1,0 +1,293 @@
+{
+  "info": {
+    "name": "OpiCalc Clinical & Drug API v1",
+    "description": "Starter collection for OpiCalc's clinical calculator, drug reference, interaction, guideline and usage endpoints. Examples use synthetic values only. Create a free sandbox key at https://www.opicalc.com/developers?utm_source=postman&utm_medium=developer_referral&utm_campaign=api_sdk_release_2026q4&utm_content=postman_collection and store your own sandbox key in a private environment variable named apiKey. Never commit or publish a live key. Review endpoint access, limitations and current billing at https://www.opicalc.com/developers/docs before use.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "apikey",
+    "apikey": [
+      {
+        "key": "key",
+        "value": "X-API-Key",
+        "type": "string"
+      },
+      {
+        "key": "value",
+        "value": "{{apiKey}}",
+        "type": "string"
+      },
+      {
+        "key": "in",
+        "value": "header",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Start here",
+      "item": [
+        {
+          "name": "Health check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "health"
+              ]
+            },
+            "description": "Unauthenticated service status check.",
+            "auth": {
+              "type": "noauth"
+            }
+          }
+        },
+        {
+          "name": "Current account usage",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/usage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "usage"
+              ]
+            },
+            "description": "Usage lookup is free and does not consume quota."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Calculators",
+      "item": [
+        {
+          "name": "Compute eGFR (synthetic example)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"calculator\": \"egfr-ckd-epi-2021\",\n  \"inputs\": {\n    \"creatinine_mg_dl\": 1.2,\n    \"age_years\": 58,\n    \"sex\": \"female\"\n  }\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/calculators/compute",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calculators",
+                "compute"
+              ]
+            },
+            "description": "Example inputs are synthetic. Confirm the calculator's schema, units and limitations in the response and current documentation. API availability does not imply independent clinical validation."
+          }
+        },
+        {
+          "name": "Search calculators",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/calculators?computable_only=true&limit=20",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "calculators"
+              ],
+              "query": [
+                {
+                  "key": "computable_only",
+                  "value": "true"
+                },
+                {
+                  "key": "limit",
+                  "value": "20"
+                }
+              ]
+            },
+            "description": "Use computable_only=true to return calculators with a server-side calculation adapter."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Drugs and interactions",
+      "item": [
+        {
+          "name": "Search drug names",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drugs/search?q=amoxicillin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drugs",
+                "search"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "amoxicillin"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get a drug monograph",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drugs/amoxicillin?fields=name,dosing,warnings",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drugs",
+                "amoxicillin"
+              ],
+              "query": [
+                {
+                  "key": "fields",
+                  "value": "name,dosing,warnings"
+                }
+              ]
+            },
+            "description": "Premium endpoint; confirm current plan/credit access before calling."
+          }
+        },
+        {
+          "name": "Check a drug pair",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/drugs/interactions?drug1=warfarin&drug2=aspirin",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drugs",
+                "interactions"
+              ],
+              "query": [
+                {
+                  "key": "drug1",
+                  "value": "warfarin"
+                },
+                {
+                  "key": "drug2",
+                  "value": "aspirin"
+                }
+              ]
+            },
+            "description": "Synthetic example only. Verify any clinical decision independently against current local guidance."
+          }
+        },
+        {
+          "name": "Screen a synthetic medication list",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"drugs\": [\"warfarin\", \"aspirin\", \"amiodarone\", \"fluconazole\"]\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/drugs/interactions/batch",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "drugs",
+                "interactions",
+                "batch"
+              ]
+            },
+            "description": "Premium endpoint. The example contains no patient data; use only approved, de-identified or synthetic test values during evaluation."
+          }
+        }
+      ]
+    },
+    {
+      "name": "Guidelines",
+      "item": [
+        {
+          "name": "Search guidelines",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/guidelines?q=hypertension&country=uganda",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "guidelines"
+              ],
+              "query": [
+                {
+                  "key": "q",
+                  "value": "hypertension"
+                },
+                {
+                  "key": "country",
+                  "value": "uganda"
+                }
+              ]
+            },
+            "description": "Premium endpoint; verify current endpoint access and guideline source/date in the response."
+          }
+        }
+      ]
+    }
+  ],
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://www.opicalc.com/api/v1",
+      "type": "string"
+    },
+    {
+      "key": "apiKey",
+      "value": "",
+      "type": "string",
+      "description": "Set your sandbox key in a private Postman environment. Never publish or commit a key."
+    }
+  ]
+}

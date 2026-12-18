@@ -35,6 +35,12 @@ npm install @jjingofaroukk/opicalc
 
 ---
 
+## Postman
+
+Import the [API collection](postman/opicalc-api.postman_collection.json) and [sandbox environment](postman/opicalc-sandbox.postman_environment.json). Set `apiKey` in your private environment to your own sandbox key. The collection includes calculator, drug, interaction, guideline and usage requests. Some endpoints require a paid plan.
+
+[Create a sandbox key](https://www.opicalc.com/developers?utm_source=github&utm_medium=developer_referral&utm_campaign=postman_example#dashboard).
+
 ## Runnable example
 
 Explore the [local interaction lookup application](examples/medication-screening/README.md). It keeps the API key on the server and includes offline tests.

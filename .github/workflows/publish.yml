@@ -1,0 +1,38 @@
+name: Publish package
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: Existing release tag without v
+        required: true
+        default: '1.0.1'
+permissions:
+  contents: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Validate version
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+      - uses: actions/checkout@v6
+        with:
+          ref: refs/tags/v${{ inputs.version }}
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+      - name: Check version and test
+        env:
+          VERSION: ${{ inputs.version }}
+        run: |
+          node -e 'if (require("./package.json").version !== process.env.VERSION) process.exit(1)'
+          npm test
+      - name: Publish with trusted publishing
+        run: npm publish --access public

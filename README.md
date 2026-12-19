@@ -1,20 +1,10 @@
-# `@jjingofaroukk/opicalc`
-
-## Install the 1.0.1 GitHub release
-
-The release includes an installable artifact and SHA-256 checksums. Registry releases are published separately.
-
-```bash
-npm install https://github.com/jjingofarouk/opicalc-js/releases/download/v1.0.1/jjingofaroukk-opicalc-1.0.1.tgz
-```
-
-[View release and checksums](https://github.com/jjingofarouk/opicalc-js/releases/tag/v1.0.1)
+# `@opicalc/opicalc`
 
 Official zero-dependency JavaScript/TypeScript SDK for the **OpiCalc Clinical & Drug API**.
 
-- **7,953+ structured drug monographs** (dosing, contraindications, warnings, pharmacology)
-- **191,000+ pairwise drug–drug interaction records** & batch medication-list screening (up to 20 drugs per call)
-- **1,602+ calculator pages** in the searchable catalog, including **161 server-side compute implementations**
+- **Structured clinical drug data** (dosing, contraindications, warnings, pharmacology)
+- **Drug–drug interaction screening** & batch medication-list screening (up to 20 drugs per call)
+- **Clinical calculator search and server-side computation**
 - **National & society clinical guidelines** search
 - **Full TypeScript definitions**, ESM + CommonJS support, works in Node 18+, Deno, Bun, and Cloudflare Workers
 
@@ -27,10 +17,7 @@ For a runnable JavaScript quickstart and medication-list endpoint reference, see
 ## Installation
 
 ```bash
-npm install github:jjingofarouk/opicalc-js#v1.0.1
-
-# Registry installation
-npm install @jjingofaroukk/opicalc
+npm install @opicalc/opicalc
 ```
 
 ---
@@ -48,7 +35,7 @@ Explore the [local interaction lookup application](examples/medication-screening
 ## Quickstart
 
 ```js
-import { OpiCalc } from '@jjingofaroukk/opicalc';
+import { OpiCalc } from '@opicalc/opicalc';
 
 const client = new OpiCalc({ apiKey: process.env.OPICALC_API_KEY });
 
@@ -86,7 +73,7 @@ const guidelines = await client.guidelines.search({ q: 'hypertension', country: 
 ### CommonJS
 
 ```js
-const { OpiCalc } = require('@jjingofaroukk/opicalc');
+const { OpiCalc } = require('@opicalc/opicalc');
 const client = new OpiCalc(process.env.OPICALC_API_KEY);
 ```
 
@@ -113,7 +100,7 @@ const client = new OpiCalc(process.env.OPICALC_API_KEY);
 All API errors throw `OpiCalcError` with `status`, `code`, `requestId`, `docsUrl`, `upgradeUrl`, and `retryAfter` (on `429`):
 
 ```js
-import { OpiCalc, OpiCalcError } from '@jjingofaroukk/opicalc';
+import { OpiCalc, OpiCalcError } from '@opicalc/opicalc';
 
 try {
   await client.drugs.get('nonexistent-drug');
@@ -130,7 +117,7 @@ try {
 
 If you previously used the standalone [`drug-interactions-checker`](https://www.npmjs.com/package/drug-interactions-checker) package (which bundled a static JSON file):
 
-| `drug-interactions-checker` (v1.0.0) | `@jjingofaroukk/opicalc` |
+| `drug-interactions-checker` (v1.0.0) | `@opicalc/opicalc` |
 | --- | --- |
 | `checkInteraction(a, b)` | `await client.interactions.check(a, b)` |
 | `getInteractions(drug)` | `await client.interactions.forDrug(drug)` |

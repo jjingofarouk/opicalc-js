@@ -4,7 +4,7 @@ Use the OpiCalc node to search drug references, check medication interactions an
 
 ## Install
 
-Install `@opicalc/node-red-opicalc` from Manage palette, or run `npm install @opicalc/node-red-opicalc` in your Node-RED user directory. Node.js 18 or later is required. Obtain a key from the [OpiCalc developer sandbox](https://www.opicalc.com/developers/sandbox) and enter it in the node credentials.
+The package is prepared for publication and is not yet available on npm. Once published, install `@opicalc/node-red-opicalc` from Manage palette or in your Node-RED user directory. Node.js 18 or later is required. Obtain a key from the [OpiCalc developer sandbox](https://www.opicalc.com/developers/sandbox) and enter it in the node credentials.
 
 ## Input
 

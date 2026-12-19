@@ -158,3 +158,7 @@ Run the [synthetic laboratory and quantitative imaging requests](./examples/quan
 Import the [laboratory and imaging workflows](./examples/n8n/README.md) using an OpiCalc API key stored in an n8n credential.
 
 [Download workflows and setup instructions](https://www.opicalc.com/developers/integrations/n8n?utm_source=github&utm_medium=developer_referral&utm_campaign=n8n_workflows&utm_content=readme).
+
+## Automation integrations
+
+Source and setup are available for [Node-RED](./integrations/node-red/README.md) and [n8n](./integrations/n8n/README.md).

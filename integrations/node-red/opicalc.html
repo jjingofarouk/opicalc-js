@@ -1,0 +1,24 @@
+<script type="text/javascript">
+RED.nodes.registerType('opicalc', {
+  category: 'function', color: '#b9e7e2',
+  defaults: {name: {value: ''}, operation: {value: 'searchDrugs', required: true}},
+  credentials: {apiKey: {type: 'password'}},
+  inputs: 1, outputs: 1, icon: 'font-awesome/fa-medkit',
+  label: function () { return this.name || 'OpiCalc'; }
+});
+</script>
+<script type="text/html" data-template-name="opicalc">
+  <div class="form-row"><label for="node-input-name">Name</label><input type="text" id="node-input-name"></div>
+  <div class="form-row"><label for="node-input-operation">Operation</label>
+  <select id="node-input-operation">
+    <option value="searchDrugs">Search drugs</option>
+    <option value="checkInteraction">Check interaction</option>
+    <option value="searchGuidelines">Search guidelines</option>
+  </select></div>
+  <div class="form-row"><label for="node-input-apiKey">API key</label><input type="password" id="node-input-apiKey"></div>
+</script>
+<script type="text/html" data-help-name="opicalc">
+  <p>Queries OpiCalc clinical reference endpoints. Set an OpiCalc API key in the node credentials.</p>
+  <p>For drug or guideline search, send <code>msg.payload = {query: "amoxicillin"}</code>. For interactions, send <code>{drug1: "warfarin", drug2: "aspirin"}</code>. An optional <code>operation</code> in the payload overrides the configured operation.</p>
+  <p>The response replaces <code>msg.payload</code>. Use a Catch node for errors. Use synthetic examples during evaluation and keep patient identifiers out of requests.</p>
+</script>

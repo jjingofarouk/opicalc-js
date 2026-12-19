@@ -1,0 +1,35 @@
+{
+  "name": "@opicalc/node-red-opicalc",
+  "version": "1.0.0",
+  "description": "OpiCalc clinical reference API nodes for Node-RED",
+  "license": "MIT",
+  "keywords": [
+    "node-red",
+    "opicalc",
+    "healthcare",
+    "medical-api"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jjingofarouk/opicalc-js.git",
+    "directory": "integrations/node-red"
+  },
+  "homepage": "https://www.opicalc.com/developers/docs",
+  "engines": {
+    "node": ">=18"
+  },
+  "node-red": {
+    "nodes": {
+      "opicalc": "opicalc.js"
+    }
+  },
+  "scripts": {
+    "test": "node --test test.cjs"
+  },
+  "files": [
+    "README.md",
+    "LICENSE",
+    "opicalc.js",
+    "opicalc.html"
+  ]
+}

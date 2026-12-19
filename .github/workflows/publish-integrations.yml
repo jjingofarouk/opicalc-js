@@ -1,0 +1,32 @@
+name: Publish OpiCalc integration
+on:
+  workflow_dispatch:
+    inputs:
+      integration:
+        description: Integration to publish
+        required: true
+        type: choice
+        options:
+          - n8n
+          - node-red
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: integrations/${{ inputs.integration }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - run: npm test
+      - run: npm pack --dry-run
+      - run: npm publish --access public

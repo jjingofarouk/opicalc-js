@@ -14,11 +14,13 @@ RED.nodes.registerType('opicalc', {
     <option value="searchDrugs">Search drugs</option>
     <option value="checkInteraction">Check interaction</option>
     <option value="searchGuidelines">Search guidelines</option>
+    <option value="computeCalculator">Compute clinical score</option>
   </select></div>
   <div class="form-row"><label for="node-input-apiKey">API key</label><input type="password" id="node-input-apiKey"></div>
 </script>
 <script type="text/html" data-help-name="opicalc">
   <p>Queries OpiCalc clinical reference endpoints. Set an OpiCalc API key in the node credentials.</p>
   <p>For drug or guideline search, send <code>msg.payload = {query: "amoxicillin"}</code>. For interactions, send <code>{drug1: "warfarin", drug2: "aspirin"}</code>. An optional <code>operation</code> in the payload overrides the configured operation.</p>
+  <p>For a score, send <code>{calculator: "egfr-ckd-epi-2021", inputs: {...}}</code> with operation <code>computeCalculator</code>.</p>
   <p>The response replaces <code>msg.payload</code>. Use a Catch node for errors. Use synthetic examples during evaluation and keep patient identifiers out of requests.</p>
 </script>
